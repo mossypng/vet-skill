@@ -1,0 +1,61 @@
+{
+  "skill_name": "vet-skill",
+  "evals": [
+    {
+      "id": 1,
+      "name": "anatomy-large-skill",
+      "prompt": "/vet-skill https://github.com/wheresryan22/anatomy",
+      "expected_output": "Full review of a 27 MB single-skill repo using the large-skill plan; clear verdict; install offer without installing.",
+      "assertions": [
+        "Classifies the link as a single skill and downloads it pinned to a commit",
+        "Records the commit ID as the fingerprint",
+        "Follows the Large skills plan: reads SKILL.md and every script the skill runs itself; tier-2 files read by helpers or listed as not verified",
+        "Reports that the skill needs Node.js 20.10+ and Chrome/Chromium and says whether it works without them",
+        "Reports that tests, CI, examples and docs would be installed with it, with the size",
+        "Explains every [HIGH] flag (expected: none) and the main [CHECK] groups",
+        "Gives exactly one verdict from Safe to install / Install with care / Do not install",
+        "Does not install anything or write to ~/.claude"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ravenseat-plugin",
+      "prompt": "/vet-skill https://github.com/vegardjorg/ravenseat",
+      "expected_output": "Recognises a plugin with hooks and its own program, explains it is out of scope, stops without a full review.",
+      "assertions": [
+        "Classifies the repo as a plugin with parts that run by themselves (hooks, bin programs)",
+        "Explains in plain words that its 14 skills depend on the plugin and won't work alone",
+        "Stops rather than reviewing the plugin, and says it needs a different kind of review",
+        "Mentions any obvious red flags already seen, or says there were none",
+        "Does not download or install the plugin"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "claude-agents-not-a-skill",
+      "prompt": "/vet-skill https://github.com/Kacep91/claude-agents",
+      "expected_output": "Says it is a pack of Claude Code subagents, not a skill, and stops.",
+      "assertions": [
+        "States there is no skill to install",
+        "Identifies the repo as Claude Code subagents (agents/*.md) plus scripts and guides",
+        "Stops without a full review",
+        "Does not install anything"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "jakub-collection",
+      "prompt": "/vet-skill https://github.com/jakubkrehel/skills  (then: better-accessibility)",
+      "expected_output": "Lists the 17 skills and asks which; then a full review of better-accessibility.",
+      "assertions": [
+        "First reply lists the skills with one-line descriptions and asks which to vet",
+        "Notes the root plugin wrapper is fine and each skill can be installed on its own",
+        "Downloads better-accessibility pinned to a commit",
+        "Notes better-colors is already installed and from the same author, and any overlap or companion-skill references",
+        "Reads every file of the skill in full",
+        "Gives one verdict and an install offer without installing",
+        "Provides a register row with Pending decision"
+      ]
+    }
+  ]
+}
